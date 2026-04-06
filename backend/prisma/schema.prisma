@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  TEACHER
+  STUDENT
+  PARENT
+  COUNSELOR
+  LAB_MANAGER
+}
+
+enum TaskStatus {
+  TODO
+  IN_PROGRESS
+  DONE
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  fullName  String
+  role      Role
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AdmissionLead {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  program   String
+  createdAt DateTime @default(now())
+}
+
+model LabSession {
+  id         String   @id @default(cuid())
+  labName    String
+  instructor String
+  room       String
+  startsAt   DateTime
+  createdAt  DateTime @default(now())
+}
+
+model ProjectTask {
+  id        String     @id @default(cuid())
+  title     String
+  owner     String
+  status    TaskStatus @default(TODO)
+  createdAt DateTime   @default(now())
+}
